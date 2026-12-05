@@ -93,7 +93,7 @@ export function SiteHeader() {
               </span>
               <span className="kgp-nav__brand-text">
                 <span className="kgp-nav__brand-name">{BUSINESS.name}</span>
-                <span className="kgp-nav__brand-sub">Exterior · Estates · Complexes</span>
+                <span className="kgp-nav__brand-sub">Exteriors · Roofs · Empty Units</span>
               </span>
             </Link>
 

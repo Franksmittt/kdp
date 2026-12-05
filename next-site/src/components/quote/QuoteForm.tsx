@@ -4,12 +4,15 @@ import { useMemo, useState, type FormEvent } from "react";
 import { BUSINESS } from "@/config/site";
 import { JOB_LABEL, JOB_TYPES, SUBURBS, type JobType } from "@/lib/lead";
 
-const EXTERIOR_SCOPES = ["Exterior walls", "Roof — tile", "Roof — metal / IBR", "Boundary wall", "Fascias and trims"];
+const EXTERIOR_SCOPES = ["Exterior walls", "Roof — tile", "Roof — metal / IBR", "Boundary wall", "Fascias and trims", "Steel gate or palisade"];
 const EMPTY_SCOPES = [
-  "Vacant move-out unit (interior)",
-  "New build (exterior and interior)",
-  "New build (interior only)",
-  "Pre-handover snags",
+  "Empty interior walls and ceilings",
+  "Exterior walls",
+  "Roof",
+  "Boundary wall",
+  "End-of-lease or between tenants",
+  "Pre-sale empty house",
+  "New build before occupation",
 ];
 const COMPLEX_SCOPES = [
   "Facades",
@@ -104,8 +107,8 @@ export function QuoteForm({ initialJob = "exterior" }: Props) {
       <div className="contact-form-success" role="status" id="quote">
         <p>
           {success.emailed
-            ? "Quote request emailed to Rico."
-            : "Your quote is ready. Email is not connected on the server yet, so WhatsApp is how Rico gets this now."}
+            ? "Quote request emailed to Rico. You can also send photos on WhatsApp."
+            : "Rico replies the same day. Tap WhatsApp to send this quote and your photos."}
         </p>
         <p>
           <a className="btn-default btn-highlighted" href={success.whatsappUrl}>
@@ -122,26 +125,6 @@ export function QuoteForm({ initialJob = "exterior" }: Props) {
   return (
     <form className="contact-form" id="quote" onSubmit={onSubmit} noValidate>
       <div className="row">
-        <div className="form-group col-12 mb-4">
-          <label htmlFor="jobType">What needs painting?</label>
-          <select
-            id="jobType"
-            className="form-control"
-            value={jobType}
-            onChange={(event) => changeJob(event.target.value as JobType)}
-          >
-            {JOB_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {JOB_LABEL[type]}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="form-group col-md-6 mb-4">
-          <label htmlFor="quote-name">Name</label>
-          <input id="quote-name" name="name" className="form-control" required autoComplete="name" />
-        </div>
         <div className="form-group col-md-6 mb-4">
           <label htmlFor="quote-phone">Phone / WhatsApp</label>
           <input
@@ -154,16 +137,34 @@ export function QuoteForm({ initialJob = "exterior" }: Props) {
           />
         </div>
         <div className="form-group col-md-6 mb-4">
-          <label htmlFor="quote-email">Email (optional)</label>
-          <input id="quote-email" name="email" type="email" className="form-control" autoComplete="email" />
+          <label htmlFor="quote-name">Name</label>
+          <input id="quote-name" name="name" className="form-control" required autoComplete="name" />
         </div>
-        <div className="form-group col-md-6 mb-4">
+        <div className="form-group col-12 mb-4">
           <label htmlFor="quote-suburb">Suburb</label>
           <select id="quote-suburb" name="suburb" className="form-control" required defaultValue="Noordheuwel">
             {SUBURBS.map((suburb) => (
               <option key={suburb}>{suburb}</option>
             ))}
           </select>
+        </div>
+
+        <div className="form-group col-12 mb-4">
+          <p id="jobType-label">What needs painting?</p>
+          <div className="kgp-job-pills" role="group" aria-labelledby="jobType-label">
+            {JOB_TYPES.map((type) => (
+              <button
+                key={type}
+                type="button"
+                className={jobType === type ? "btn-default btn-highlighted" : "btn-default"}
+                aria-pressed={jobType === type}
+                onClick={() => changeJob(type)}
+              >
+                {JOB_LABEL[type]}
+              </button>
+            ))}
+          </div>
+          <p>Exteriors, or completely empty interiors only (no occupied rooms).</p>
         </div>
 
         {jobType !== "exterior" ? (
@@ -192,10 +193,6 @@ export function QuoteForm({ initialJob = "exterior" }: Props) {
           ))}
         </fieldset>
 
-        {jobType === "exterior" ? (
-          <p className="col-12">Exterior work only. We do not paint occupied interior rooms.</p>
-        ) : null}
-
         {jobType === "empty" ? (
           <div className="form-group col-12 mb-4">
             <label>
@@ -214,12 +211,23 @@ export function QuoteForm({ initialJob = "exterior" }: Props) {
         ) : null}
 
         <div className="form-group col-12 mb-4">
-          <label htmlFor="quote-notes">Notes</label>
-          <textarea id="quote-notes" name="notes" className="form-control" rows={4} />
+          <label htmlFor="quote-notes">Notes (optional)</label>
+          <textarea
+            id="quote-notes"
+            name="notes"
+            className="form-control"
+            rows={4}
+            placeholder="Optional: peeling walls, roof type, or empty-unit date"
+          />
         </div>
 
-        <div className="form-group col-12" style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
-          <label htmlFor="hp">Leave blank</label>
+        <div className="form-group col-md-6 mb-4">
+          <label htmlFor="quote-email">Email (optional)</label>
+          <input id="quote-email" name="email" type="email" className="form-control" autoComplete="email" />
+        </div>
+
+        <div className="kgp-hp" aria-hidden="true">
+          <label htmlFor="hp">Website</label>
           <input id="hp" name="hp" tabIndex={-1} autoComplete="off" />
         </div>
 

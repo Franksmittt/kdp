@@ -51,8 +51,8 @@ export default function Home() {
         <div className="container">
           <h2 id="home-quote-heading">Request a quote</h2>
           <p>
-            Tell Rico what needs painting. If email is not connected yet, the form gives you a
-            WhatsApp message so the enquiry still reaches him.
+            Rico replies the same day. After submitting, you can also tap straight into WhatsApp
+            to send photos.
           </p>
           <Suspense fallback={null}>
             <QuoteForm />

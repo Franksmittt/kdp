@@ -10,6 +10,9 @@ export type Suburb = {
   local: { heading: string; paragraphs: string[] };
   extraFaq: { question: string; answer: string };
   neighbours: { href: string; label: string }[];
+  serviceNotes?: Partial<
+    Record<"exterior" | "roof" | "wall" | "vacant" | "new" | "complex", string>
+  >;
 };
 
 export const SUBURBS: Suburb[] = [
@@ -144,7 +147,7 @@ export const SUBURBS: Suburb[] = [
     path: "/service-areas/krugersdorp/featherbrooke-estate",
     title: "Painters Featherbrooke Estate | Exteriors & New Builds",
     description:
-      "Exterior painting for Featherbrooke Estate homes and clusters, including HOA colours and estate working hours. Vacant and new-build interiors when the house is empty. 076 471 9933.",
+      "Featherbrooke Estate exteriors with HOA colours and weekday contractor hours. Empty homes painted before move-in. 076 471 9933.",
     h1: "Exterior and empty-unit painters in Featherbrooke Estate",
     intro: [
       "Featherbrooke painting has to follow estate rules: agreed colours, contractor access, and working hours that the estate actually allows.",
@@ -185,8 +188,17 @@ export const SUBURBS: Suburb[] = [
       heading: "Older plaster, facebrick, and parapets",
       paragraphs: [
         "Many Monument streetscapes mix painted plaster with facebrick. We coat the plaster and trim that was painted before, and we do not paint facebrick that was meant to stay bare unless you ask for that in writing.",
-        "Parapet cracks and open ridges let water in behind a fresh coat. Those get flagged on the site visit so the quote separates repair from paint. Pre-sale houses are straightforward once the rooms are clear.",
+        "Parapet cracks and open ridges let water in behind a fresh coat. On a Monument house we check the parapet flashing and the facebrick-to-plaster joints before any topcoat, and we look at tile-roof ridges before a roof coating is quoted. Those items are listed separately from paint.",
+        "A pre-sale repaint is timed for when the house is empty. Exterior work can start while you still have access. Interior rooms wait until the furniture is out, which is usually the week of occupation or transfer.",
       ],
+    },
+    serviceNotes: {
+      exterior: "Older plaster and the facebrick-to-plaster joints, not a new-estate brief.",
+      roof: "Check parapets and tile ridges before any coating.",
+      wall: "Boundary walls with failed coping or open cracks.",
+      vacant: "Pre-sale interior only once the house is empty.",
+      new: "Infill builds in Monument, painted before occupation.",
+      complex: "Smaller townhouse blocks, one section at a time.",
     },
     extraFaq: {
       question: "Can you refresh a Monument house before it is sold?",
@@ -215,9 +227,18 @@ export const SUBURBS: Suburb[] = [
     local: {
       heading: "Mature trees and shaded walls",
       paragraphs: [
-        "Trees close to the house keep walls damp after rain and drop debris onto roofs. High-pressure washing has to lift that growth without driving water into open cracks. We check the wall is dry enough before primer.",
+        "Trees close to the house keep walls damp after rain and drop debris onto roofs. Shaded plaster often grows algae. We wash that off and let the wall dry before primer, and we clear leaf litter from valleys before a roof coating. High-pressure washing has to lift the growth without driving water into open cracks.",
+        "Boundary walls under garden irrigation and tree roots are checked for damp before they are coated. Beds and pools are covered so wash water does not run into them. We do not cut trees or redo the garden.",
         "Owners here often want a colour close to the original streetscape. We can brush out samples on the boundary wall before drums are tinted. Empty-home turnarounds cover walls, ceilings, doors, and skirtings once furniture is out.",
       ],
+    },
+    serviceNotes: {
+      exterior: "Shaded walls washed and dried before primer.",
+      roof: "Leaf litter cleared from valleys before coating.",
+      wall: "Irrigation and tree-root damp checked first.",
+      vacant: "Empty-house turnaround, rooms clear of furniture.",
+      new: "New work only while the house is still unoccupied.",
+      complex: "Street-facing walls on established complexes.",
     },
     extraFaq: {
       question: "Will washing a Kenmare wall damage the garden?",

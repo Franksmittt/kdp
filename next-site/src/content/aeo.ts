@@ -114,13 +114,19 @@ export const AEO: AeoItem[] = [
     answer:
       "Yes. We phase larger complexes block by block across 36–48 month schedules aligned to reserve-fund accruals so trustees can avoid sudden special levies, and our exterior crews complete work outside without requiring keys or access inside occupied residents' units.",
   },
+  {
+    id: 19,
+    question: "How much does it cost to paint the outside of a house in Krugersdorp?",
+    answer:
+      "Rico does not publish a flat rate per square metre. After a site visit he writes an itemised quote that separates preparation from paint. The price depends on wall area, whether the house needs ladders or scaffold, how much failed paint must come off, and whether the roof, fascias, gates, or boundary wall are included.",
+  },
 ];
 
 export const FAQ_GROUPS: { title: string; ids: number[] }[] = [
   { title: "What we paint and what we don't", ids: [1, 2, 15] },
   { title: "Exteriors, roofs, and boundary walls", ids: [4, 7, 8, 10, 11, 12, 14] },
   { title: "Vacant units and new builds", ids: [5, 6, 9, 13] },
-  { title: "Quotes, complexes, and process", ids: [3, 16, 17, 18] },
+  { title: "Quotes, complexes, and process", ids: [3, 19, 16, 17, 18] },
 ];
 
 export function faqsByIds(ids: number[]): AeoItem[] {

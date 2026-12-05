@@ -28,7 +28,7 @@ export default function ExteriorPaintingPage() {
       ]}
       intro={[
         "This page is about outside walls: plaster, gables, fascias, eaves, and exterior trims on houses and townhouses in Krugersdorp. Roofs and boundary walls have their own pages so the quote stays clear.",
-        "We do not paint occupied rooms inside the house. If the property is empty, or it is a new build, that work is quoted separately.",
+        "We do not paint occupied rooms inside the house. If the property is empty, or it is a new build, that work is quoted separately. Steel gates and palisades can be included with the house or the boundary wall.",
       ]}
       blocks={[
         {
@@ -43,6 +43,13 @@ export default function ExteriorPaintingPage() {
             "Moisture check before primer on damp or shaded walls",
             "Alkali-resistant primer on bare or patched plaster",
             "Weather-rated topcoats on facades, gables, fascias, eaves, and exterior trims",
+          ],
+        },
+        {
+          heading: "What shapes an exterior painting quote in Krugersdorp",
+          paragraphs: [
+            "Rico does not publish a flat rate per square metre. After he has seen the house, the written quote separates preparation from paint so you can compare it with a cheaper tender.",
+            "The number moves with the wall area, whether the house is single or double storey and needs ladders or scaffold, how much chalking or peeling has to come off, and whether fascias, gates, or the boundary wall are included. Highveld weather can add days. None of that is guessed from a photo alone.",
           ],
         },
         {

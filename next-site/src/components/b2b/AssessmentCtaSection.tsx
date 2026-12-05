@@ -55,7 +55,7 @@ export function AssessmentCtaSection({
                 <ul className="mt-4 space-y-3 text-sm leading-relaxed text-surface/85">
                   <li className="flex gap-3">
                     <i className="fa-solid fa-droplet mt-0.5 text-turquoise" aria-hidden="true" />
-                    Doser hygrometer moisture mapping — masonry below 8% before coatings
+                    Moisture checked before primer — we do not coat a wet wall
                   </li>
                   <li className="flex gap-3">
                     <i className="fa-solid fa-ruler-combined mt-0.5 text-turquoise" aria-hidden="true" />

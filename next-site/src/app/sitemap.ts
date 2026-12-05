@@ -17,7 +17,6 @@ const STATIC = [
   { path: "/contact", priority: 0.9 },
   { path: "/faqs", priority: 0.75 },
   { path: "/about", priority: 0.6 },
-  { path: "/projects", priority: 0.5 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

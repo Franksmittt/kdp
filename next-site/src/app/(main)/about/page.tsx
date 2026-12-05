@@ -49,6 +49,29 @@ export default function AboutPage() {
             occupied yet — he paints the interior as well. He does not repaint homes people are
             living in.
           </p>
+          <h2>How Rico runs every job</h2>
+          <ol>
+            <li>You send wide photos and he books a free site visit. He comes to the property. There is no shop counter.</li>
+            <li>The written quote separates preparation from paint, so you can see what you are paying for.</li>
+            <li>Rico stays on the job while the crew washes, scrapes, primes, and coats. You are not handed to a call centre.</li>
+            <li>He walks the finished work with you before the crew leaves.</li>
+          </ol>
+          <h2>Where the work is, and how a quote is given</h2>
+          <p>
+            The work is in Krugersdorp and nearby West Rand suburbs, including Noordheuwel,
+            Rangeview, Kenmare, Monument, Chancliff Ridge, Homes Haven, Featherbrooke Estate, and
+            Avianto in Muldersdrift. Other nearby suburbs are quoted too. Hours are not published
+            here until Rico confirms them. Call or WhatsApp {BUSINESS.phoneDisplay} and he replies
+            the same day.
+          </p>
+          <p>
+            <a className="btn-default btn-highlighted me-2" href={`tel:${BUSINESS.phone}`}>
+              Call {BUSINESS.phoneDisplay}
+            </a>
+            <a className="btn-default" href={`https://wa.me/27764719933?text=${encodeURIComponent("Hi Rico, I need a painting quote in Krugersdorp. Suburb: ")}`}>
+              WhatsApp photos
+            </a>
+          </p>
           <p>
             <Link href="/services">Services</Link>
             {" · "}
