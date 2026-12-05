@@ -1,0 +1,502 @@
+KRUGERSDORP PAINTERS — SEO AND AEO AUDIT
+Site: https://www.krugersdorppainting.co.za
+Checked: 5 December 2026, 13:26 SAST (Africa/Johannesburg)
+Scope: every public URL on the live site, plus the Next.js source behind it
+Scores: out of 10 for winning a Krugersdorp painting enquiry
+  SEO = classic Google ranking (titles, intent, local proof, index quality)
+  AEO = whether an AI overview or assistant can safely recommend the business
+
+Prepared from the live HTML (titles, H1s, canonicals, schema) and the page source
+in the kdp repository. This file is a findings report. It does not change the website.
+
+
+================================================================================
+SHORT ANSWER
+================================================================================
+
+Rico is not getting Krugersdorp enquiries for two separate reasons.
+
+1. The site is written for body-corporate trustees, not for people searching
+   "painters Krugersdorp". The homepage heading is "Exterior painting for West
+   Rand estates". The pages built to rank talk about PMR 22, 10-year maintenance
+   plans, dry-film thickness, and AGM decisions. Homeowners do not search that.
+
+2. The enquiry forms do not send the message. The contact form and the
+   "request a site visit" popup both show a thank-you and then stop. Nothing is
+   emailed, stored, or sent to WhatsApp. Call and WhatsApp links do work.
+
+Average across 23 public URLs: SEO 4.3 / 10, AEO 3.7 / 10.
+
+The one URL search currently associates with the brand is:
+https://www.krugersdorppainting.co.za/body-corporate-painters
+
+
+================================================================================
+WHY THE SITE IS NOT ON TOP OF GOOGLE FOR "PAINTERS KRUGERSDORP"
+================================================================================
+
+The query people type is painters Krugersdorp, house painters, interior and
+exterior painting. The homepage title is close ("Exterior Painters Krugersdorp
+| Estates & Complexes") but the H1, the first paragraph, and most inner pages
+steer Google toward estates, body corporates, and sectional-title law.
+
+Businesses showing for the head term publish a straight Krugersdorp painters
+page: interiors and exteriors, a suburb list, a phone number, a street or
+suburb address, and a quote form. Examples found on 5 December 2026:
+
+- https://www.affordablepainters.co.za/painters-krugersdorp/
+  Interior and exterior, suburb list (Noordheuwel, Rangeview, Kenmare,
+  Krugersdorp North, Krugersdorp West, Mindalore, and others), phone, and
+  "Noordheuwel, Krugersdorp, 1739".
+- https://paintersworld.co.za/painters-krugersdorp
+  "Painters in Krugersdorp for interiors, exteriors, roofs and complete properties".
+- https://hampsonprojects.co.za/residential-painting/krugersdorp/
+  Residential painting page aimed at Krugersdorp.
+
+This site has no street address anywhere (footer, contact page, or schema).
+The only directory listing found, SharpFix, has zero reviews and says the
+business has not been checked:
+https://sharpfixsa.co.za/pro/51177-krugersdorp-painters
+
+Local pack ranking needs a Google Business Profile, reviews, and a consistent
+name, phone, and service area. None of that is on the website. Schema uses an
+approximate Krugersdorp centroid only (latitude -26.1047, longitude 27.7757).
+
+The site also disagrees with itself. The homepage says no interior work.
+Services, the FAQ schema, projects, and testimonials say yes. Google and
+answer engines skip a business whose own pages conflict.
+
+Other ranking drains:
+
+- /service-single, /blog-single, and /project-single are theme leftovers and
+  they are in the sitemap. Three blog titles and six project titles all open
+  one of those URLs.
+- Nine suburb pages share one STSMA / median-line / Micatex essay. Each has a
+  short local note. There is no Krugersdorp hub page.
+- There are no pages for Krugersdorp North, Krugersdorp West, Mindalore,
+  Dan Pienaarville, Krugersdorp Central, or the rest of the town.
+- Rangeview, Monument, Kenmare, and Pinehaven are not in the main menu.
+- Homepage and /exterior-painting compete for the same phrase.
+- Opening hours in schema are Monday–Friday 09:00–18:00. Estate copy says
+  07:00–17:00.
+- Two business schemas are injected on the homepage. One says price range $$,
+  the other $$$.
+- The homepage injects two FAQPage graphs.
+- The logo in schema is a photo (hero-info-image-1.jpg), not a logo.
+- Testimonials use stock interface names. There is no review schema and no
+  Google review count.
+- Blog posting schema headline is "Article | Krugersdorp Painters Blog", not
+  the article title. The visible date (12 Feb 2026) and the schema date
+  (15 March 2026) do not match.
+- Manifest text still says "Interior and exterior painting".
+
+
+================================================================================
+WHY LEADS DISAPPEAR EVEN IF SOMEONE FINDS THE SITE
+================================================================================
+
+Contact form (src/components/sections/ContactForm.tsx):
+On submit, the form validates the fields and sets a success state. It does not
+post to an API, send an email, or open WhatsApp. The visitor sees:
+"Thank you — we received your message."
+Rico does not receive it.
+
+Site-visit popup (src/components/b2b/LeadAssessmentModal.tsx):
+Same pattern. Submit sets submitted = true. The popup is labelled
+"B2B lead capture" and asks for organisation and scheme. A homeowner in
+Krugersdorp is the wrong reader, and the enquiry is still never delivered.
+
+Phone and WhatsApp do work:
+Phone: 076 471 9933
+WhatsApp: https://wa.me/27764719933
+Email shown on the site: info@krugersdorppainting.co.za
+
+If the client means form enquiries, the forms are the bug.
+If the client means calls and WhatsApp as well, the ranking and offer are
+the cause: the copy tells a house owner this company does not paint houses.
+
+
+================================================================================
+WHAT IS ALREADY IN PLACE
+================================================================================
+
+- Canonical host is https://www.krugersdorppainting.co.za
+- https://krugersdorppainting.co.za redirects to the www host (307 from Vercel)
+- robots.txt allows crawling and points at the www sitemap
+- Sitemap lists the homepage, the main pages, and all nine suburb URLs
+- Language is en-ZA
+- Phone and WhatsApp are on every page
+- The body-corporate page has answers an assistant can quote
+- /compliance redirects to /#qa-log
+- /backoffice is noindex, nofollow
+- Titles, descriptions, and canonicals exist on the public pages
+
+
+================================================================================
+EVERY PUBLIC PAGE
+================================================================================
+
+Scores are for winning a Krugersdorp lead, not for whether the tags exist.
+A page can have a correct canonical and still score low.
+
+HOME
+URL: https://www.krugersdorppainting.co.za/
+SEO: 5/10
+AEO: 4/10
+Title: Exterior Painters Krugersdorp | Estates & Complexes
+H1: Exterior painting for West Rand estates
+Description: Krugersdorp Painters specialises in exterior painting for West
+Rand estates and body corporates — roofs, facades, and boundary walls.
+Clear scopes. No interior work.
+Why: The title contains the right phrase. The H1 and the first paragraph
+talk about estates on the West Rand, and the description tells Google there
+is no interior work. Two FAQ blocks and two business schemas disagree on
+price. No street address and no reviews. The site-visit button opens a form
+that does not send.
+
+EXTERIOR PAINTING
+URL: https://www.krugersdorppainting.co.za/exterior-painting
+SEO: 6/10
+AEO: 4/10
+Title: Exterior Painters Krugersdorp | Zero Interior Disruption
+H1: Expert exterior painters in Krugersdorp
+Why: Strongest H1 on the site. The body is four short cards (roofs, boundary
+walls, facades, parapets) plus the same operational and QA blocks used on
+other pages. No suburb proof, no photos of real Krugersdorp jobs, no FAQ.
+It fights the homepage for the same keyword.
+
+BODY CORPORATE
+URL: https://www.krugersdorppainting.co.za/body-corporate-painters
+SEO: 7/10
+AEO: 7/10
+Title: Body Corporate Painting Contractors Krugersdorp | STSMA Compliant
+H1: Body corporate exterior painting
+Why: Best page on the site, and the URL search currently ties to the brand.
+Clear answers on STSMA, the median line, phased work, moisture readings, and
+Plascon Micatex. Homeowners searching "painters Krugersdorp" do not use
+those terms. Search volume for this niche is small next to house painting.
+
+10-YEAR MAINTENANCE PLAN
+URL: https://www.krugersdorppainting.co.za/body-corporate-painters/10-year-maintenance-plan
+SEO: 6/10
+AEO: 6/10
+Title: 10-Year Maintenance Plan Painters | PMR 22 MRRP Alignment
+H1: Body corporate exterior painting & STSMA 10-Year MRRP alignment
+Why: A real article an assistant can quote (PMR 22, reserve fund, phased
+chunking, median line). The title drops the word Krugersdorp. There is no
+FAQ schema. Almost nobody searches this when they want a painter this month.
+
+ABOUT
+URL: https://www.krugersdorppainting.co.za/about
+SEO: 4/10
+AEO: 3/10
+Title: About Us | Krugersdorp Painters
+H1: About Us
+Why: Generic H1. Rico is named in the meta description and is not marked up
+as a person. Older theme sections still talk about rooms, sheen for interior
+passages, and an "Interior" tag. An assistant cannot attach reviews to a
+person entity that does not exist.
+
+SERVICES
+URL: https://www.krugersdorppainting.co.za/services
+SEO: 3/10
+AEO: 2/10
+Title: Services | Krugersdorp Painters
+H1: Our services
+Description: Interior and exterior painting, roof restoration, heat-reflective
+coatings, waterproofing and damp treatment, and general maintenance.
+Why: The title has no service or city keyword. The description sells interior
+painting, which the homepage denies. All four services link to /service-single.
+
+SERVICE DETAIL
+URL: https://www.krugersdorppainting.co.za/service-single
+SEO: 2/10
+AEO: 2/10
+Title: Service Detail | Krugersdorp Painters
+H1: Our services
+Why: Leftover theme URL. It is in the sitemap at priority 0.75. Interior and
+exterior painting is "Service 01". Roof, waterproofing, and general
+maintenance are sections on the same page. This teaches Google the business
+is a general interior painter and that the URL is thin.
+
+CONTACT
+URL: https://www.krugersdorppainting.co.za/contact
+SEO: 4/10
+AEO: 3/10
+Title: Contact | Krugersdorp Painters
+H1: Contact Us
+Description: Request a painting or maintenance quote: call or WhatsApp Rico
+on 076 471 9933... We serve Krugersdorp, the West Rand, and wider Gauteng.
+Why: The phone number in the description is useful. The H1 is generic.
+"Wider Gauteng" dilutes the Krugersdorp signal. No map and no street address.
+The form shows success and never sends the enquiry.
+
+BLOG
+URL: https://www.krugersdorppainting.co.za/blog
+SEO: 3/10
+AEO: 2/10
+Title: Blog | Krugersdorp Painters
+H1: Blog
+Why: Three cards. Only the first post has a body. The other two
+("Choosing sheen for Highveld sun" and "Phasing a sectional-title repaint")
+have a title and excerpt only. Every card links to /blog-single.
+
+ARTICLE
+URL: https://www.krugersdorppainting.co.za/blog-single
+SEO: 2/10
+AEO: 2/10
+Title: Article | Krugersdorp Painters Blog
+H1: Article
+Why: One short article (about skimming cracks), roughly 150 words. The schema
+headline is the generic title, not the article title. Dates do not match.
+All three blog titles collapse onto this one URL.
+
+PROJECTS
+URL: https://www.krugersdorppainting.co.za/projects
+SEO: 3/10
+AEO: 2/10
+Title: Projects | Krugersdorp Painters
+H1: Projects
+Description: Selected interiors, exteriors, body-corporate batches, and roof
+coatings across the West Rand.
+Why: The description leads with interiors. Six jobs have no suburb, no client,
+and no before-and-after. Every card opens /project-single. Categories are
+mixed (a warehouse is tagged as homes; a retail shop is tagged as roofs).
+
+PROJECT DETAIL
+URL: https://www.krugersdorppainting.co.za/project-single
+SEO: 2/10
+AEO: 2/10
+Title: Project | Krugersdorp Painters
+H1: Project detail
+Why: The only case study is "Family home: full interior repaint" (living
+areas, bedrooms, passages, kitchen, doors, skirtings, cupboards). That
+contradicts the exterior-only brand. All six projects open this page.
+
+FAQS
+URL: https://www.krugersdorppainting.co.za/faqs
+SEO: 4/10
+AEO: 3/10
+Title: FAQs | Krugersdorp Painters
+H1: FAQs
+Why: FAQ schema is present. The first schema answer is "Do you paint
+interiors and exteriors? Yes." The homepage FAQ says "Do you paint interiors?
+No." Assistants will not recommend a business that contradicts itself.
+The H1 has no city.
+
+TESTIMONIALS
+URL: https://www.krugersdorppainting.co.za/testimonials
+SEO: 2/10
+AEO: 1/10
+Title: Testimonials | Krugersdorp Painters
+H1: Testimonials
+Why: The names are stock interface samples, not identifiable Krugersdorp
+clients: Darlene Robertson, Savannah Nguyen, Wade Warren, Leslie Alexander,
+Jenny Wilson, Guy Hawkins, Robert Fox, Kristin Watson. No dates, no Google
+reviews, no review schema. Several quotes are interior jobs (full interior
+repaint, shop feature wall, stairwell). This page hurts trust if it is crawled.
+
+COMPLIANCE
+URL: https://www.krugersdorppainting.co.za/compliance
+Result: redirects to https://www.krugersdorppainting.co.za/#qa-log
+Not a page. Not in the sitemap. No score.
+
+BACK OFFICE
+URL: https://www.krugersdorppainting.co.za/backoffice
+Robots: noindex, nofollow
+Not a public SEO page. Correctly excluded.
+
+
+================================================================================
+SUBURB PAGES
+================================================================================
+
+All nine live under /service-areas/krugersdorp/[suburb]. They share the same
+article structure: STSMA, PMR 22, reserve fund, Section 5 median line, Highveld
+thermal shock, Plascon Micatex at 100 µm, and exterior-only mandate. The unique
+part is a short subheading plus a few local lines (hours, security, climate
+note, method). There is no FAQ schema on these pages, no map, no photos from
+the suburb, and no completed job in that suburb.
+
+There is no hub at /service-areas or /service-areas/krugersdorp. The breadcrumb
+"Krugersdorp" links to /exterior-painting.
+
+FEATHERBROOKE ESTATE
+URL: https://www.krugersdorppainting.co.za/service-areas/krugersdorp/featherbrooke-estate
+SEO: 6/10
+AEO: 6/10
+Title: Featherbrooke Estate Exterior Painting | PMR 22 Body Corporate | HOA-Compliant & Zero-Disruption
+H1: Featherbrooke Estate exterior painting | HOA-Compliant & Zero-Disruption
+Why: Strongest suburb page. Estate name, HOA colour rules, biometric access,
+weekday 07:00–17:00, and the estate website (featherbrooke-estate.co.za) are
+in the data. Still no job and no photos from the estate. A homeowner searches
+"painters Featherbrooke", not "PMR 22".
+
+AVIANTO ESTATE
+URL: https://www.krugersdorppainting.co.za/service-areas/krugersdorp/avianto-estate
+SEO: 5/10
+AEO: 5/10
+Title: Avianto Estate Exterior Painting | PMR 22 Body Corporate | Architectural Guideline Compliant
+Why: Stone, timber, and plaster notes are useful, and the estate site is in
+the schema. The profile region is "Muldersdrift / West Rand" while the URL
+says Krugersdorp. Same shared legal essay.
+
+CHANCLIFF RIDGE
+URL: https://www.krugersdorppainting.co.za/service-areas/krugersdorp/chancliff-ridge
+SEO: 5/10
+AEO: 5/10
+Title: Chancliff Ridge Exterior Painting | PMR 22 Body Corporate | Phased Complex Maintenance
+Why: Expansive clay and lateral damp on retaining walls are a real local
+angle. The title is stuffed with PMR 22. The rest of the page is the template.
+
+HOMES HAVEN
+URL: https://www.krugersdorppainting.co.za/service-areas/krugersdorp/homes-haven
+SEO: 5/10
+AEO: 4/10
+Title: Homes Haven Exterior Painting | PMR 22 Body Corporate | Perimeter-First Programmes
+Why: Perimeter and parking notes are local. Not enough unique copy to beat a
+normal "painters in Homes Haven" page.
+
+NOORDHEUWEL
+URL: https://www.krugersdorppainting.co.za/service-areas/krugersdorp/noordheuwel
+SEO: 5/10
+AEO: 4/10
+Title: Noordheuwel Exterior Painting | PMR 22 Body Corporate | PMR 22 Cycle Exterior Works
+Why: Competitors already rank Noordheuwel with house-painting pages, a suburb
+list, and a quote. This page speaks to trustees, aging blocks, and reserve funds.
+
+RANGEVIEW
+URL: https://www.krugersdorppainting.co.za/service-areas/krugersdorp/rangeview
+SEO: 5/10
+AEO: 5/10
+Title: Rangeview Exterior Painting | PMR 22 Body Corporate | Thermal Shock Defense
+Why: Diurnal swings and quartzite exposure are the useful local lines. The
+title still leads with PMR 22.
+
+MONUMENT
+URL: https://www.krugersdorppainting.co.za/service-areas/krugersdorp/monument
+SEO: 4/10
+AEO: 4/10
+Title: Monument Exterior Painting | PMR 22 Body Corporate | Roof & Plaster Restoration
+Why: Short notes on older plaster, facebrick, and parapets. Thin next to the
+shared legal copy. Easy to treat as a doorway page.
+
+KENMARE
+URL: https://www.krugersdorppainting.co.za/service-areas/krugersdorp/kenmare
+SEO: 4/10
+AEO: 4/10
+Title: Kenmare Exterior Painting | PMR 22 Body Corporate | Deep Prep Exterior Refresh
+Why: Same pattern as Monument. Heritage colours and trees are mentioned. No
+Kenmare job, map, or homeowner wording.
+
+PINEHAVEN
+URL: https://www.krugersdorppainting.co.za/service-areas/krugersdorp/pinehaven
+SEO: 4/10
+AEO: 3/10
+Title: Pinehaven Exterior Painting | PMR 22 Body Corporate | Trustee-Friendly Exterior Teams
+H1: Pinehaven exterior painting | Trustee-Friendly Exterior Teams
+Description: Phased exterior crews for Pinehaven townhouses — PMR 22 aligned.
+STSMA PMR 22 aligned. Section 5 median line splits. Highveld thermal shock
+specialists.
+Why: Thinnest suburb page. The climate note is about block-by-block phasing,
+not weather. The description repeats "PMR 22 aligned".
+
+
+================================================================================
+SCORE TABLE
+================================================================================
+
+Page                         SEO    AEO
+Home                          5      4
+Exterior painting             6      4
+Body corporate                7      7
+10-year maintenance plan      6      6
+About                         4      3
+Services                      3      2
+Service detail                2      2
+Contact                       4      3
+Blog                          3      2
+Article                       2      2
+Projects                      3      2
+Project detail                2      2
+FAQs                          4      3
+Testimonials                  2      1
+Featherbrooke Estate          6      6
+Avianto Estate                5      5
+Chancliff Ridge               5      5
+Homes Haven                   5      4
+Noordheuwel                   5      4
+Rangeview                     5      5
+Monument                      4      4
+Kenmare                       4      4
+Pinehaven                     4      3
+
+23 pages. Average SEO 4.3. Average AEO 3.7.
+(Sum of SEO scores 100 / 23 = 4.35. Sum of AEO scores 85 / 23 = 3.70.)
+
+
+================================================================================
+AEO — WHAT AN ASSISTANT CAN AND CANNOT CITE
+================================================================================
+
+Citable, and already on the body-corporate page:
+- Who paints the outer half of a complex boundary wall under STSMA
+  (body corporate, median line, reserve fund).
+- How a 10-year plan can be phased so trustees avoid a special levy.
+- Featherbrooke contractor hours: weekdays 07:00–17:00, with a
+  December/January builder halt. (This answer sits on the body-corporate
+  page, not only on the Featherbrooke page.)
+- Plascon Micatex, about 100 µm dry film, for Highveld thermal shock.
+- Exterior-only crews, one block at a time, no interior keys.
+
+Not safe to cite for "painter in Krugersdorp":
+- The business both does and does not paint interiors, depending on the page.
+- Reviews are stock names with no source.
+- No street, no Google review count, no completed Krugersdorp job with a
+  suburb and a photo.
+- Blog and project URLs are generic ("Article", "Project").
+- The site-visit form is labelled for body corporates and does not submit.
+
+Answer engines recommend the business that states, in one clear place:
+we paint houses and complexes in these Krugersdorp suburbs, here is the
+phone, here are real reviews, here is a way to send a quote that a person
+actually receives.
+
+
+================================================================================
+SITEMAP URLS (LIVE)
+================================================================================
+
+https://www.krugersdorppainting.co.za
+https://www.krugersdorppainting.co.za/exterior-painting
+https://www.krugersdorppainting.co.za/body-corporate-painters
+https://www.krugersdorppainting.co.za/body-corporate-painters/10-year-maintenance-plan
+https://www.krugersdorppainting.co.za/about
+https://www.krugersdorppainting.co.za/services
+https://www.krugersdorppainting.co.za/service-single
+https://www.krugersdorppainting.co.za/contact
+https://www.krugersdorppainting.co.za/blog
+https://www.krugersdorppainting.co.za/blog-single
+https://www.krugersdorppainting.co.za/projects
+https://www.krugersdorppainting.co.za/project-single
+https://www.krugersdorppainting.co.za/faqs
+https://www.krugersdorppainting.co.za/testimonials
+https://www.krugersdorppainting.co.za/service-areas/krugersdorp/chancliff-ridge
+https://www.krugersdorppainting.co.za/service-areas/krugersdorp/homes-haven
+https://www.krugersdorppainting.co.za/service-areas/krugersdorp/noordheuwel
+https://www.krugersdorppainting.co.za/service-areas/krugersdorp/rangeview
+https://www.krugersdorppainting.co.za/service-areas/krugersdorp/featherbrooke-estate
+https://www.krugersdorppainting.co.za/service-areas/krugersdorp/avianto-estate
+https://www.krugersdorppainting.co.za/service-areas/krugersdorp/monument
+https://www.krugersdorppainting.co.za/service-areas/krugersdorp/kenmare
+https://www.krugersdorppainting.co.za/service-areas/krugersdorp/pinehaven
+
+/compliance is not in the sitemap (it redirects).
+/backoffice is not in the sitemap (noindex).
+
+
+================================================================================
+END
+================================================================================
+Audit of the live site and source. 5 December 2026, 13:26 SAST.
+File: KRUGERSDORP-PAINTERS-SEO-AEO-AUDIT.txt
