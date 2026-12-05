@@ -5,7 +5,7 @@ export function QaLogSection() {
   return (
     <section
       className="kgp-qa-section kgp-b2b-section kgp-b2b-section--dark"
-      id="qa-log"
+      id="qa-standards"
       aria-labelledby="qa-log-heading"
     >
       <div className="container">

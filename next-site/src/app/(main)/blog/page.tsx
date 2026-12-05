@@ -1,23 +1,32 @@
 import type { Metadata } from "next";
-import { JsonLd } from "@/components/JsonLd";
+import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { BlogGrid } from "@/components/sections/BlogGrid";
-import { buildJsonLd, buildMetadata } from "@/config/seo";
 
-export const metadata: Metadata = buildMetadata("blog");
+export const metadata: Metadata = {
+  title: "Guides | Krugersdorp Painters",
+  description: "Painting guides will be published when each article is a complete page of its own.",
+  robots: { index: false, follow: true },
+};
 
 export default function BlogPage() {
   return (
     <>
-      <JsonLd data={buildJsonLd("blog")} />
       <PageHeader
-        title="Blog"
+        title="Guides"
         breadcrumbs={[
-          { label: "home", href: "/" },
-          { label: "Blog" },
+          { label: "Home", href: "/" },
+          { label: "Guides" },
         ]}
       />
-      <BlogGrid showHeader={false} />
+      <section className="kgp-b2b-section">
+        <div className="container">
+          <p>
+            Articles are offline until each one is a full guide with its own address. For a quote,
+            use the <Link href="/contact#quote">quote form</Link> or read the{" "}
+            <Link href="/faqs">FAQs</Link>.
+          </p>
+        </div>
+      </section>
     </>
   );
 }

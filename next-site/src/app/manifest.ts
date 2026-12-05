@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: BUSINESS.name,
     short_name: "KD Painters",
     description:
-      "Interior and exterior painting, roof restoration, and waterproofing for Krugersdorp and the West Rand.",
+      "Exterior house, roof, complex and empty-unit painting in Krugersdorp.",
     id: SITE_URL,
     start_url: "/",
     scope: "/",

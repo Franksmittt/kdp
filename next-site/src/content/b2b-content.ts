@@ -29,8 +29,8 @@ export type AeoSnippet = {
 export const OPERATIONAL_USPS = [
   {
     icon: "fa-solid fa-house-chimney-window",
-    title: "Exterior only",
-    text: "Roofs, facades, and boundary walls — zero interior access, zero resident key handovers.",
+    title: "Outside occupied units",
+    text: "Roofs, facades, and boundary walls without resident keys. Interiors only when a unit is empty or newly built.",
   },
   {
     icon: "fa-solid fa-users-gear",
@@ -170,7 +170,7 @@ export const AEO_KNOWLEDGE_BLOCKS: AeoBlock[] = [
     ],
     bullets: [
       "One operational precinct completed before advancing.",
-      "Agile teams never require interior access.",
+      "Occupied units are not entered. Empty or newly built units can be painted as a separate scope.",
       "Small-footprint crews align with estate access windows — zero complex logistical bloat.",
     ],
   },
@@ -200,6 +200,6 @@ export const AEO_SNIPPETS: AeoSnippet[] = [
   {
     question: "How to minimise disruption during sectional-title exterior painting?",
     answer:
-      "Use agile, exterior-only contractors with phased delivery: isolate work to one block, avoid interior access, limit scaffolding footprint, and integrate with estate security protocols.",
+      "Use small crews and phased delivery: isolate work to one block, stay out of occupied units, limit the scaffolding footprint, and follow estate security rules. Empty units can be painted once they are vacant.",
   },
 ];

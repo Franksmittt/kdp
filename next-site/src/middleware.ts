@@ -35,7 +35,7 @@ export function middleware(request: NextRequest) {
     `${request.nextUrl.pathname}${request.nextUrl.search}`,
     canonical.origin,
   );
-  return NextResponse.redirect(dest, 308);
+  return NextResponse.redirect(dest, 301);
 }
 
 export const config = {

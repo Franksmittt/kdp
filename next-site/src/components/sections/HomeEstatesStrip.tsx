@@ -1,28 +1,26 @@
 import Link from "next/link";
-import { WEST_RAND_ESTATES } from "@/content/estates";
+import { krugersdorpSuburbs } from "@/content/suburbs";
 
 export function HomeEstatesStrip() {
-  const estates = WEST_RAND_ESTATES.slice(0, 8);
-
   return (
     <section className="kgp-lp-estates" aria-labelledby="home-estates-heading">
       <div className="container">
         <div className="kgp-lp-estates__head">
-          <p className="kgp-lp-eyebrow">Service areas</p>
-          <h2 id="home-estates-heading">West Rand estates &amp; complexes</h2>
+          <p className="kgp-lp-eyebrow">Areas</p>
+          <h2 id="home-estates-heading">Krugersdorp suburbs we paint</h2>
         </div>
         <ul className="kgp-lp-estates__list">
-          {estates.map((estate) => (
-            <li key={estate.slug}>
-              <Link href={`/service-areas/krugersdorp/${estate.slug}`}>
-                {estate.name}
-              </Link>
+          {krugersdorpSuburbs().map((suburb) => (
+            <li key={suburb.slug}>
+              <Link href={suburb.path}>{suburb.name}</Link>
             </li>
           ))}
+          <li>
+            <Link href="/service-areas/muldersdrift/avianto-estate">Avianto, Muldersdrift</Link>
+          </li>
         </ul>
         <p className="kgp-lp-estates__note">
-          Exterior programmes for body corporates and managing agents across
-          Krugersdorp and the wider West Rand.
+          <Link href="/service-areas/krugersdorp">All Krugersdorp and West Rand areas</Link>
         </p>
       </div>
     </section>

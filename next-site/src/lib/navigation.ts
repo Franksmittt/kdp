@@ -12,48 +12,24 @@ export const NAV_LINKS: NavLink[] = [
     label: "Services",
     href: "/services",
     children: [
-      {
-        label: "Exterior painting",
-        href: "/exterior-painting",
-        hint: "Roofs, facades & walls",
-      },
-      {
-        label: "Body corporate",
-        href: "/body-corporate-painters",
-        hint: "Common-property programmes",
-      },
-      {
-        label: "Maintenance plans",
-        href: "/body-corporate-painters/10-year-maintenance-plan",
-        hint: "Phased multi-year scopes",
-      },
+      { label: "House exteriors", href: "/exterior-painting", hint: "Walls, facades and prep" },
+      { label: "Roof painting", href: "/roof-painting", hint: "Tile and metal roofs" },
+      { label: "Boundary walls", href: "/boundary-wall-painting", hint: "Damp and crack prep" },
+      { label: "Vacant units", href: "/vacant-unit-painting", hint: "Empty after move-out" },
+      { label: "New builds", href: "/new-build-painting", hint: "Unoccupied homes" },
+      { label: "Body corporate", href: "/body-corporate-painters", hint: "Complex programmes" },
     ],
   },
   { label: "Projects", href: "/projects" },
   {
     label: "Areas",
-    href: "/service-areas/krugersdorp/featherbrooke-estate",
+    href: "/service-areas/krugersdorp",
     children: [
-      {
-        label: "Featherbrooke Estate",
-        href: "/service-areas/krugersdorp/featherbrooke-estate",
-      },
-      {
-        label: "Avianto Estate",
-        href: "/service-areas/krugersdorp/avianto-estate",
-      },
-      {
-        label: "Chancliff Ridge",
-        href: "/service-areas/krugersdorp/chancliff-ridge",
-      },
-      {
-        label: "Homes Haven",
-        href: "/service-areas/krugersdorp/homes-haven",
-      },
-      {
-        label: "Noordheuwel",
-        href: "/service-areas/krugersdorp/noordheuwel",
-      },
+      { label: "All Krugersdorp areas", href: "/service-areas/krugersdorp" },
+      { label: "Noordheuwel", href: "/service-areas/krugersdorp/noordheuwel" },
+      { label: "Featherbrooke Estate", href: "/service-areas/krugersdorp/featherbrooke-estate" },
+      { label: "Homes Haven", href: "/service-areas/krugersdorp/homes-haven" },
+      { label: "Avianto, Muldersdrift", href: "/service-areas/muldersdrift/avianto-estate" },
     ],
   },
   { label: "About", href: "/about" },
@@ -62,17 +38,17 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export const HEADER_ASSESSMENT_CTA = {
-  label: "Site visit",
+  label: "Free quote",
 } as const;
 
 export type FooterTickerVariant = "full" | "compact";
 
 export const FOOTER_TICKER: Record<FooterTickerVariant, string[]> = {
   full: [
-    "Exterior painting for estates",
-    "Body corporates & complexes",
-    "West Rand specialists",
-    "Roofs, facades & boundary walls",
+    "Painters in Krugersdorp",
+    "House exteriors and roofs",
+    "Empty units and new builds",
+    "Complexes and estates",
   ],
   compact: [
     "Exterior painting for estates",
@@ -81,10 +57,10 @@ export const FOOTER_TICKER: Record<FooterTickerVariant, string[]> = {
 };
 
 export const FOOTER_QUICK_LINKS = [
-  { label: "Exterior", href: "/exterior-painting" },
-  { label: "Body corporate", href: "/body-corporate-painters" },
-  { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
+  { label: "Exteriors", href: "/exterior-painting" },
+  { label: "Roofs", href: "/roof-painting" },
+  { label: "Vacant units", href: "/vacant-unit-painting" },
+  { label: "Areas", href: "/service-areas/krugersdorp" },
   { label: "FAQs", href: "/faqs" },
   { label: "Contact", href: "/contact" },
 ] as const;

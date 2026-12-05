@@ -2,56 +2,73 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { FaqAccordion } from "@/components/sections/FaqAccordion";
-import { SectionTitle } from "@/components/ui/SectionTitle";
-import { faqCategories } from "@/content/site-content";
-import { buildJsonLd, buildMetadata } from "@/config/seo";
+import { AEO, FAQ_GROUPS } from "@/content/aeo";
+import { SITE_URL } from "@/config/site";
+import { breadcrumbSchema, faqSchema } from "@/lib/public-schema";
 
-export const metadata: Metadata = buildMetadata("faqs");
+const title = "Krugersdorp Painting FAQs | What We Do and Don't";
+const description =
+  "Straight answers from Krugersdorp Painters: exteriors, roofs, vacant units, new builds, and why occupied interior repaints are not offered.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: `${SITE_URL}/faqs` },
+};
 
 export default function FaqsPage() {
   return (
     <>
-      <JsonLd data={buildJsonLd("faqs")} />
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "FAQs", path: "/faqs" },
+          ]),
+          faqSchema(AEO),
+        ]}
+      />
       <PageHeader
-        title="FAQs"
+        title="Krugersdorp painting FAQs"
         breadcrumbs={[
-          { label: "home", href: "/" },
+          { label: "Home", href: "/" },
           { label: "FAQs" },
         ]}
       />
-      <div className="page-faqs">
+      <section className="kgp-b2b-section">
         <div className="container">
-          {faqCategories.map((category) => (
-            <div
-              key={category.id}
-              className={
-                category.id === "complex" ? "page-single-faqs" : "page-faqs-catagery"
-              }
-            >
-              <SectionTitle
-                eyebrow={category.eyebrow}
-                title={category.title}
-              />
-              <FaqAccordion
-                items={category.items}
-                idPrefix={category.id}
-                defaultOpenId={category.items[0]?.id}
-              />
+          {FAQ_GROUPS.map((group) => (
+            <div key={group.title} className="mb-5">
+              <h2>{group.title}</h2>
+              {group.ids.map((id) => {
+                const item = AEO.find((entry) => entry.id === id);
+                if (!item) return null;
+                return (
+                  <article key={item.id} className="kgp-b2b-card mb-3">
+                    <h3>{item.question}</h3>
+                    <p>{item.answer}</p>
+                  </article>
+                );
+              })}
             </div>
           ))}
-
-          <div className="row section-row">
-            <div className="col-lg-12 text-center wow fadeInUp">
-              <p className="mb-3">Still have questions?</p>
-              <Link href="/contact" className="btn-default">
-                <i className="fa-solid fa-envelope btn-contact-icon" aria-hidden="true" />
-                Contact us
-              </Link>
-            </div>
-          </div>
+          <p>
+            <Link href="/exterior-painting">Exterior painting</Link>
+            {" · "}
+            <Link href="/roof-painting">Roofs</Link>
+            {" · "}
+            <Link href="/boundary-wall-painting">Boundary walls</Link>
+            {" · "}
+            <Link href="/vacant-unit-painting">Vacant units</Link>
+            {" · "}
+            <Link href="/new-build-painting">New builds</Link>
+            {" · "}
+            <Link href="/body-corporate-painters">Body corporates</Link>
+            {" · "}
+            <Link href="/contact">Contact</Link>
+          </p>
         </div>
-      </div>
+      </section>
     </>
   );
 }

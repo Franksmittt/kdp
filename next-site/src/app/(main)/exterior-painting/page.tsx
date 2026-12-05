@@ -1,97 +1,68 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { JsonLd } from "@/components/JsonLd";
-import { OperationalMatrix } from "@/components/b2b/OperationalMatrix";
-import { OperationTimeline } from "@/components/b2b/OperationTimeline";
-import { QaLogSection } from "@/components/b2b/QaLogSection";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { breadcrumbSchema, organizationSchema } from "@/lib/schema";
+import { ServicePage } from "@/components/marketing/ServicePage";
 import { SITE_URL } from "@/config/site";
 
+const path = "/exterior-painting";
+const title = "Exterior House Painting Krugersdorp | Walls, Facades & Prep";
+const description =
+  "Exterior house painting in Krugersdorp: wash, scrape, crack repairs, damp checks, and weather-rated topcoats for walls, fascias, and eaves. Call Rico on 076 471 9933.";
+
 export const metadata: Metadata = {
-  title: "Exterior Painters Krugersdorp | Zero Interior Disruption",
-  description:
-    "Expert exterior-only painters in Krugersdorp and the West Rand. Facades, boundary walls, and roof coatings for estates and body corporates — STSMA-aware, phased programmes, measured QA.",
-  keywords: [
-    "exterior painters Krugersdorp",
-    "exterior house painting West Rand",
-    "estate boundary wall painters",
-    "complex painting contractors Krugersdorp",
-    "roof painting West Rand",
-  ],
-  alternates: { canonical: `${SITE_URL}/exterior-painting` },
-  openGraph: {
-    title: "Exterior Painters Krugersdorp | Krugersdorp Painters",
-    description:
-      "Exterior-only teams for West Rand estates — facades, boundaries, roofs. Phased, compliant, zero interior access.",
-    url: `${SITE_URL}/exterior-painting`,
-  },
+  title,
+  description,
+  alternates: { canonical: `${SITE_URL}${path}` },
+  openGraph: { title, description, url: `${SITE_URL}${path}` },
 };
 
 export default function ExteriorPaintingPage() {
-  const jsonLd = [
-    organizationSchema(),
-    breadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: "Exterior painting", path: "/exterior-painting" },
-    ]),
-  ];
-
   return (
-    <>
-      <JsonLd data={jsonLd} />
-      <PageHeader
-        title="Expert exterior painters in Krugersdorp"
-        breadcrumbs={[
-          { label: "home", href: "/" },
-          { label: "Exterior painting", href: "/exterior-painting" },
-        ]}
-      />
-      <OperationalMatrix />
-      <section className="kgp-b2b-section kgp-b2b-section--surface">
-        <div className="container">
-          <div className="row g-4">
-            <div className="col-md-6 col-lg-3">
-              <article className="kgp-b2b-card">
-                <h3>
-                  <Link href="/exterior-painting#qa-log">Complex roofs</Link>
-                </h3>
-                <p>Thermal protection, ridge sealing, IBR and tiled systems.</p>
-              </article>
-            </div>
-            <div className="col-md-6 col-lg-3">
-              <article className="kgp-b2b-card">
-                <h3>Boundary walls</h3>
-                <p>Rising and lateral damp, efflorescence, perimeter security aesthetics.</p>
-              </article>
-            </div>
-            <div className="col-md-6 col-lg-3">
-              <article className="kgp-b2b-card">
-                <h3>Estate facades</h3>
-                <p>UV elastomerics, crack bridging, HOA colour compliance.</p>
-              </article>
-            </div>
-            <div className="col-md-6 col-lg-3">
-              <article className="kgp-b2b-card">
-                <h3>Parapet waterproofing</h3>
-                <p>Box gutters, flashings, moisture ingress before topcoat.</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-      <OperationTimeline />
-      <QaLogSection />
-      <section className="kgp-b2b-section kgp-b2b-section--dark">
-        <div className="container text-center">
-          <Link href="/body-corporate-painters" className="btn-default btn-highlighted me-2">
-            Body corporate programmes
-          </Link>
-          <Link href="/contact" className="btn-default">
-            Request estate maintenance proposal
-          </Link>
-        </div>
-      </section>
-    </>
+    <ServicePage
+      path={path}
+      h1="Exterior house painting in Krugersdorp"
+      serviceName="Exterior house painting in Krugersdorp"
+      description={description}
+      crumbs={[
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: "Exterior house painting", path },
+      ]}
+      intro={[
+        "This page is about outside walls: plaster, gables, fascias, eaves, and exterior trims on houses and townhouses in Krugersdorp. Roofs and boundary walls have their own pages so the quote stays clear.",
+        "We do not paint occupied rooms inside the house. If the property is empty, or it is a new build, that work is quoted separately.",
+      ]}
+      blocks={[
+        {
+          heading: "Preparation before colour",
+          paragraphs: [
+            "Highveld sun chalks cheap exterior paint. Rain then gets behind it. The job is the prep, not the last colour coat.",
+          ],
+          bullets: [
+            "High-pressure wash to remove chalk, dust, and loose material",
+            "Scrape failed coatings back to a sound edge",
+            "Open and fill cracks instead of painting over them",
+            "Moisture check before primer on damp or shaded walls",
+            "Alkali-resistant primer on bare or patched plaster",
+            "Weather-rated topcoats on facades, gables, fascias, eaves, and exterior trims",
+          ],
+        },
+        {
+          heading: "How to get a useful quote",
+          paragraphs: [
+            "WhatsApp wide photos of each elevation from the ground. Include peeling areas and anything above a single storey. Rico visits before the written quote, and the quote lists prep separately from paint so you can compare it with a cheaper one.",
+          ],
+        },
+      ]}
+      faqIds={[7, 8, 12, 14]}
+      links={[
+        { href: "/roof-painting", label: "Roof painting" },
+        { href: "/boundary-wall-painting", label: "Boundary walls" },
+        { href: "/body-corporate-painters", label: "Complex exteriors" },
+        { href: "/service-areas/krugersdorp/noordheuwel", label: "Noordheuwel" },
+        { href: "/service-areas/krugersdorp/rangeview", label: "Rangeview" },
+        { href: "/service-areas/krugersdorp/monument", label: "Monument" },
+        { href: "/service-areas/krugersdorp/kenmare", label: "Kenmare" },
+      ]}
+      whatsappText="Hi Rico, I need a quote to paint the outside of a house in Krugersdorp. Suburb: "
+    />
   );
 }

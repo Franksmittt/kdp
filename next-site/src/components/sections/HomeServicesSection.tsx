@@ -3,39 +3,39 @@ import { SiteImage } from "@/components/ui/SiteImage";
 
 const SERVICES = [
   {
-    title: "Exterior painting",
+    title: "House exteriors",
     href: "/exterior-painting",
-    text: "Roofs, facades, and boundary walls for estates and complexes.",
+    text: "Walls, facades, fascias, and eaves, prepped for Highveld sun and rain.",
     image: "/images/project-image-1.jpg",
   },
   {
-    title: "Body corporate programmes",
-    href: "/body-corporate-painters",
-    text: "Common-property scopes trustees and managing agents can approve.",
-    image: "/images/project-image-3.jpg",
-  },
-  {
-    title: "Estate facades & walls",
-    href: "/exterior-painting",
-    text: "Street-facing and courtyard finishes that keep estates looking sharp.",
-    image: "/images/project-image-5.jpg",
-  },
-  {
-    title: "Roof coatings",
-    href: "/exterior-painting",
-    text: "Protective exterior roof systems built for Highveld weather.",
+    title: "Roof painting",
+    href: "/roof-painting",
+    text: "Tile and metal roofs. Leaks and broken tiles are fixed before any coating.",
     image: "/images/service-image-2.jpg",
   },
   {
     title: "Boundary walls",
-    href: "/exterior-painting",
-    text: "Perimeter and shared-wall programmes with tidy site control.",
+    href: "/boundary-wall-painting",
+    text: "Peeling garden and perimeter walls, with damp prep where the wall needs it.",
     image: "/images/project-image-6.jpg",
   },
   {
-    title: "Phased maintenance",
-    href: "/body-corporate-painters/10-year-maintenance-plan",
-    text: "Multi-year exterior plans that fit scheme budgets and access rules.",
+    title: "Vacant units",
+    href: "/vacant-unit-painting",
+    text: "Empty townhouses and houses after a tenant moves out. No furniture to work around.",
+    image: "/images/project-image-3.jpg",
+  },
+  {
+    title: "New builds",
+    href: "/new-build-painting",
+    text: "First coats on unoccupied new houses and complexes, inside and outside.",
+    image: "/images/project-image-5.jpg",
+  },
+  {
+    title: "Complexes",
+    href: "/body-corporate-painters",
+    text: "Facades, roofs, and common walls for body corporates and estates.",
     image: "/images/feature-item-image-1.jpg",
   },
 ] as const;
@@ -46,12 +46,11 @@ export function HomeServicesSection() {
       <div className="container">
         <header className="kgp-lp-section-head kgp-lp-section-head--left">
           <p className="kgp-lp-eyebrow">Services</p>
-          <h2 id="home-services-heading">What we paint</h2>
+          <h2 id="home-services-heading">What we paint in Krugersdorp</h2>
           <p className="kgp-lp-section-head__lead">
-            Exterior-only work for West Rand estates, body corporates, and complexes.
+            Exterior work is the main service. Interior painting is only for empty properties.
           </p>
         </header>
-
         <ul className="kgp-lp-services__grid">
           {SERVICES.map((service) => (
             <li key={service.title}>

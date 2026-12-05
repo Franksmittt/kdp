@@ -9,12 +9,12 @@ const STEPS = [
   {
     num: "2",
     title: "Written scope",
-    text: "An itemised quote trustees can table at the next meeting. No vague line items, no surprise extras.",
+    text: "An itemised written quote. Prep is listed separately from paint, so you can compare it properly.",
   },
   {
     num: "3",
-    title: "Phased painting",
-    text: "Block-by-block scheduling, daily clean-up, residents kept informed. One contact from start to handover.",
+    title: "Paint and handover",
+    text: "The site is left tidy. Rico walks the finished work with you. Complexes can be phased block by block.",
   },
 ] as const;
 
