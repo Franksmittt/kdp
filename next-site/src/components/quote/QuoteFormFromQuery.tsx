@@ -13,7 +13,7 @@ function Form() {
 
 export function QuoteFormFromQuery() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<QuoteForm initialJob="exterior" />}>
       <Form />
     </Suspense>
   );

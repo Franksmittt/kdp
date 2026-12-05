@@ -27,7 +27,7 @@ export default function RoofPaintingPage() {
         { name: "Roof painting", path },
       ]}
       intro={[
-        "A roof coating protects a sound roof against Highveld sun and weather. It does not fix a leak, a broken tile, or a lifted sheet. Point those out on the visit so the repair is done before any paint.",
+        "A roof coating protects a sound roof against Highveld sun and weather. It does not fix a leak, a broken tile, a lifted sheet, or a failed torch-on membrane. Those repairs happen before any coating, and we do not sell standalone waterproofing.",
         "Send ground-level photos. Do not climb a steep roof to take them.",
       ]}
       blocks={[

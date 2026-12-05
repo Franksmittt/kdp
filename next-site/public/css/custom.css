@@ -12937,3 +12937,8 @@ a.readmore-btn .btn-contact-icon{
 	margin-right: auto;
 	line-height: 1.65;
 }
+
+/* Dark fallback when page-header-bg.jpg is missing, so the white H1 stays readable. */
+.page-header{
+	background-color: #0b1f33;
+}

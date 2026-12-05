@@ -8,9 +8,21 @@
     }
   ],
   "routes": [
+    { "src": "/service-single", "dest": "/services", "status": 301 },
+    { "src": "/project-single", "dest": "/projects", "status": 301 },
+    { "src": "/blog-single", "dest": "/exterior-painting", "status": 301 },
+    { "src": "/testimonials", "dest": "/about", "status": 301 },
+    { "src": "/compliance", "dest": "/body-corporate-painters#qa-standards", "status": 301 },
     {
-      "src": "/(.*)",
-      "dest": "/next-site/$1"
-    }
+      "src": "/service-areas/krugersdorp/pinehaven",
+      "dest": "/service-areas/krugersdorp",
+      "status": 301
+    },
+    {
+      "src": "/service-areas/krugersdorp/avianto-estate",
+      "dest": "/service-areas/muldersdrift/avianto-estate",
+      "status": 301
+    },
+    { "src": "/(.*)", "dest": "/next-site/$1" }
   ]
 }

@@ -21,7 +21,7 @@ async function sendEmail(subject: string, text: string, replyTo?: string) {
   const to = process.env.QUOTE_TO_EMAIL?.trim() || BUSINESS.email;
   const from =
     process.env.QUOTE_FROM_EMAIL?.trim() ||
-    "Krugersdorp Painters <quotes@krugersdorppainting.co.za>";
+    "Krugersdorp Painters <quotes@mail.krugersdorppainting.co.za>";
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -77,14 +77,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, emailed: false, whatsappUrl });
   }
 
-  const text = leadPlainText(lead);
-  const subject = `[New Quote] ${JOB_LABEL[lead.jobType]} — ${lead.suburb} — ${lead.name}`;
+  const digits = lead.phone.replace(/\D/g, "");
+  const tel = digits.startsWith("27")
+    ? `+${digits}`
+    : digits.startsWith("0")
+      ? `+27${digits.slice(1)}`
+      : `+${digits}`;
+  const text = [
+    `Call: tel:${tel}`,
+    `WhatsApp: ${whatsappUrl}`,
+    "",
+    leadPlainText(lead),
+  ].join("\n");
+  const subject = `New quote: ${lead.suburb} — ${JOB_LABEL[lead.jobType]} (${lead.name}, ${lead.phone})`;
 
   console.info(JSON.stringify({ quoteLead: true, subject, text }));
 
   let emailed = false;
   try {
-    emailed = await sendEmail(subject, text, lead.email || undefined);
+    emailed = await sendEmail(subject, text, lead.email || BUSINESS.email);
   } catch (error) {
     console.error(JSON.stringify({ quoteEmailFailed: true, error: String(error) }));
   }

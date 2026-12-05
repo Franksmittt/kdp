@@ -23,7 +23,7 @@ export function HomeGuaranteeSection() {
         <header className="kgp-lp-section-head kgp-lp-section-head--left">
           <p className="kgp-lp-eyebrow">Risk reversal</p>
           <h2 id="home-guarantee-heading">
-            Best case: a sharp scheme. Worst case: we make it right.
+            Best case: a clean, lasting paint job. Worst case: we come back and make it right.
           </h2>
         </header>
 

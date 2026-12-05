@@ -43,6 +43,19 @@ export default function BoundaryWallPage() {
           ],
         },
         {
+          heading: "Signs the wall needs prep before paint",
+          paragraphs: [
+            "Paint over a wet wall fails again. Look for bubbling plaster at lawn level, white salt on the surface, a missing coping that lets rain in from the top, and open hairline cracks.",
+          ],
+        },
+        {
+          heading: "Gates, palisades, and precast walls",
+          paragraphs: [
+            "Steel gates and palisade fencing can be degreased, primed, and painted in the same visit as the wall. Precast and vibracrete panels are coated only when the face is sound: loose panels and failed joints are pointed out first, then primed and painted. That is still a painting job, not a new wall.",
+            "Rising or lateral damp is handled inside that same repaint when the quote includes it: failed plaster comes off, the wall is checked, and a damp primer goes on after the water source is stopped. We are not a standalone structural waterproofing company, and we do not warrant a topcoat over a running sprinkler or a saturated retaining wall.",
+          ],
+        },
+        {
           heading: "What paint will not fix",
           paragraphs: [
             "A leaking irrigation line, soil piled against the wall, or water sitting on a retaining wall has to be dealt with first. We will not warrant a topcoat over an active leak.",
@@ -50,6 +63,13 @@ export default function BoundaryWallPage() {
         },
       ]}
       faqIds={[10, 17, 7]}
+      extraFaqs={[
+        {
+          question: "Do you paint precast and vibracrete boundary walls?",
+          answer:
+            "Yes, when the panels are sound. We treat plastered walls and precast walls differently, and we say so on the quote. Loose panels and open joints are flagged before any coating. Active leaks and irrigation have to be stopped first.",
+        },
+      ]}
       links={[
         { href: "/exterior-painting", label: "Exterior house walls" },
         { href: "/body-corporate-painters", label: "Complex boundary walls" },

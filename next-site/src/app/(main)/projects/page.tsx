@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: `${SITE_URL}/projects` },
+  robots: { index: false, follow: true },
 };
 
 export default function ProjectsPage() {

@@ -40,6 +40,14 @@ export default function ContactPage() {
       />
       <div className="page-contact-us">
         <div className="container">
+          <p>
+            <a className="btn-default btn-highlighted me-2" href={whatsappHref("Hi Rico, I need a painting quote in Krugersdorp. Suburb: ")}>
+              WhatsApp wide photos
+            </a>
+            <a className="btn-default" href={`tel:${BUSINESS.phone}`}>
+              Call {BUSINESS.phoneDisplay}
+            </a>
+          </p>
           <div className="row">
             <div className="col-lg-6">
               <h2>Rico comes to the property</h2>

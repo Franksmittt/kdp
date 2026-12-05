@@ -47,6 +47,18 @@ export default function NewBuildPage() {
           ],
         },
         {
+          heading: "What we need to quote a new build",
+          paragraphs: [
+            "Send plans or elevations if you have them, or wide site photos. Tell us the suburb or estate, the date plastering should be finished, any architect or HOA paint specification, and the handover date.",
+          ],
+          bullets: [
+            "Moisture check on fresh plaster before any primer",
+            "Alkali-resistant primer and the exterior topcoats",
+            "Interior ceilings, walls, and trims while the building is still empty",
+            "A snag walk-through before anyone moves furniture in",
+          ],
+        },
+        {
           heading: "Estates",
           paragraphs: [
             "New houses at Avianto in Muldersdrift and at Featherbrooke follow that estate's access rules and colour guidelines. Send the specification if an architect or HOA has named a product.",
@@ -54,6 +66,13 @@ export default function NewBuildPage() {
         },
       ]}
       faqIds={[6, 7, 14]}
+      extraFaqs={[
+        {
+          question: "Can you quote a new build from plans, or do you have to walk the site?",
+          answer:
+            "Plans and site photos are enough to say whether the job fits and to book a visit. The written quote follows a walk-through, because plaster moisture and access are not visible on a drawing. We do not price a flat rate per square metre from a plan alone.",
+        },
+      ]}
       links={[
         { href: "/vacant-unit-painting", label: "Vacant units" },
         { href: "/exterior-painting", label: "Exterior walls" },

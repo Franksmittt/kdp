@@ -8,12 +8,17 @@ import { BUSINESS } from "@/config/site";
 
 export function FaqBlock({
   ids,
+  extra = [],
   title = "Questions",
 }: {
   ids: number[];
+  extra?: { question: string; answer: string }[];
   title?: string;
 }) {
-  const items = faqsByIds(ids);
+  const items = [
+    ...faqsByIds(ids),
+    ...extra.map((item, index) => ({ id: 200 + index, ...item })),
+  ];
   return (
     <section className="mt-5" aria-labelledby="faq-block-heading">
       <h2 id="faq-block-heading">{title}</h2>
@@ -47,6 +52,7 @@ type Props = {
   links: { href: string; label: string }[];
   whatsappText: string;
   quoteJob?: "exterior" | "empty" | "complex";
+  extraFaqs?: { question: string; answer: string }[];
 };
 
 export function ServicePage({
@@ -61,8 +67,12 @@ export function ServicePage({
   links,
   whatsappText,
   quoteJob = "exterior",
+  extraFaqs = [],
 }: Props) {
-  const faqs = faqsByIds(faqIds);
+  const faqs = [
+    ...faqsByIds(faqIds),
+    ...extraFaqs.map((item, index) => ({ id: 200 + index, ...item })),
+  ];
   return (
     <>
       <JsonLd
@@ -86,6 +96,14 @@ export function ServicePage({
               {intro.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              <p>
+                <a className="btn-default btn-highlighted me-2" href={whatsappHref(whatsappText)}>
+                  WhatsApp wide photos
+                </a>
+                <a className="btn-default" href={`tel:${BUSINESS.phone}`}>
+                  Call {BUSINESS.phoneDisplay}
+                </a>
+              </p>
               {blocks.map((block) => (
                 <article key={block.heading} className="kgp-b2b-card mt-4">
                   <h2>{block.heading}</h2>
@@ -101,7 +119,7 @@ export function ServicePage({
                   ) : null}
                 </article>
               ))}
-              <FaqBlock ids={faqIds} />
+              <FaqBlock ids={faqIds} extra={extraFaqs} />
             </div>
             <aside className="col-lg-4">
               <div className="kgp-b2b-card">

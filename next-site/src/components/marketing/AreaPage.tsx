@@ -49,12 +49,21 @@ export function AreaPage({ suburb }: { suburb: Suburb }) {
               <article className="kgp-b2b-card mt-4">
                 <h2>Work we do in {suburb.name}</h2>
                 <ul>
-                  <li><Link href="/exterior-painting">House exterior painting</Link></li>
-                  <li><Link href="/roof-painting">Roof painting</Link></li>
-                  <li><Link href="/boundary-wall-painting">Boundary wall painting</Link></li>
-                  <li><Link href="/vacant-unit-painting">Vacant units after move-out</Link></li>
-                  <li><Link href="/new-build-painting">New builds before anyone moves in</Link></li>
-                  <li><Link href="/body-corporate-painters">Complex and body corporate exteriors</Link></li>
+                  {(
+                    [
+                      ["exterior", "/exterior-painting", "House exterior painting"],
+                      ["roof", "/roof-painting", "Roof painting"],
+                      ["wall", "/boundary-wall-painting", "Boundary wall painting"],
+                      ["vacant", "/vacant-unit-painting", "Vacant units after move-out"],
+                      ["new", "/new-build-painting", "New builds before anyone moves in"],
+                      ["complex", "/body-corporate-painters", "Complex and body corporate exteriors"],
+                    ] as const
+                  ).map(([key, href, label]) => (
+                    <li key={key}>
+                      <Link href={href}>{label}</Link>
+                      {suburb.serviceNotes?.[key] ? ` — ${suburb.serviceNotes[key]}` : null}
+                    </li>
+                  ))}
                 </ul>
               </article>
               <div className="mt-4">

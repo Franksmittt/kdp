@@ -44,8 +44,8 @@ export const OPERATIONAL_USPS = [
   },
   {
     icon: "fa-solid fa-flask",
-    title: "Material science precision",
-    text: "Doser hygrometer diagnostics below 8% moisture, 100 µm Micatex DFT, and polymer-modified tanking before topcoat.",
+    title: "Prep before colour",
+    text: "Wash, scrape, and fill cracks. Primer goes on a dry wall. Damp treatment is included only where the written quote says so.",
   },
 ];
 
@@ -55,24 +55,24 @@ export const QA_LOG_ROWS: QaLogRow[] = [
     icon: "fa-solid fa-droplet-slash",
     competitorClaim: "We wash the walls before painting.",
     ourMetric:
-      "Doser hygrometer readings confirming masonry moisture strictly below 8% (BD 2 scale) per SANS 10400 before primer.",
-    metricBadge: "< 8% moisture · SANS 10400",
+      "The wall is checked and left to dry before primer. We do not coat a wet, chalking, or flaking surface.",
+    metricBadge: "Dry wall before primer",
   },
   {
     vector: "Structural waterproofing",
     icon: "fa-solid fa-shield-halved",
     competitorClaim: "We fix peeling paint and rising damp.",
     ourMetric:
-      "Documented PRO-STRUCT 506 cementitious tanking and chemical DPC injection (Dryzone/Microsilan class) on lateral damp zones.",
-    metricBadge: "PRO-STRUCT 506 · DPC injection",
+      "Failed plaster is stripped back. A damp primer or cementitious coat is used only where the quote includes it, and only after the water source is stopped.",
+    metricBadge: "Prep where the quote includes it",
   },
   {
     vector: "Coating application",
     icon: "fa-solid fa-ruler-combined",
     competitorClaim: "Two coats of premium paint.",
     ourMetric:
-      "Non-destructive gauge readings targeting 100 µm aggregate DFT on Plascon Micatex — bridging hairline cracks to 0.08 mm.",
-    metricBadge: "100 µm DFT · Plascon Micatex",
+      "A weather-rated exterior system, such as Plascon Micatex where it suits the wall, applied after the right primer.",
+    metricBadge: "Primer, then topcoat",
   },
 ];
 
@@ -83,7 +83,7 @@ export const OPERATION_TIMELINE: OperationPhase[] = [
     icon: "fa-solid fa-droplet",
     summary: "SANS 10400 substrate verification before any primer.",
     details: [
-      "Masonry moisture must read below 8% on BD 2 scale (Doser hygrometer).",
+      "The wall is checked and left dry before primer.",
       "Structural timber below 17% where brandering is coated.",
       "Readings logged in the on-site QA record before coatings commence.",
     ],

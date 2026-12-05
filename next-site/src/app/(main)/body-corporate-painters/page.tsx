@@ -52,13 +52,13 @@ export default function BodyCorporatePaintersPage() {
               <div className="section-title">
                 <h3>Trustees &amp; managing agents</h3>
                 <h2 className="text-anime-style-3">
-                  You are not buying paint — you are buying a defensible AGM decision
+                  Phased exterior painting for Krugersdorp complexes and estates — itemised quotes trustees can compare line by line
                 </h2>
                 <p>
-                  We supply phased exterior scopes, moisture checks, and measured coating notes
-                  so reserve-fund spend is justified without going into occupied units. If a unit
-                  in the scheme is empty, or newly built and still unoccupied, we can paint that
-                  interior as a separate scope.
+                  Common-property exteriors need no resident keys. Crews work one block at a time,
+                  pack up daily, and stay inside the estate&apos;s hours. If a unit is completely
+                  empty between tenants, or newly built and still unoccupied, that interior is a
+                  separate quote. We do not repaint occupied homes.
                 </p>
               </div>
               <Link

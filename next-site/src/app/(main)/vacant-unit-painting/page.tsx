@@ -29,7 +29,7 @@ export default function VacantUnitPage() {
       ]}
       intro={[
         "The unit must be completely empty before we paint inside. No residents. No furniture. No boxes in the rooms. That is what makes a rental turnaround fast: there is nothing to move and nothing to tape around.",
-        "This is for landlords, letting agents, and owners between leases or after a sale. We do not repaint a home while a family is living in it.",
+        "Landlords and letting agents use this for an end-of-lease repaint, a turnaround between tenants, or a pre-sale empty house. We do not repaint a home while a family is living in it.",
       ]}
       blocks={[
         {
