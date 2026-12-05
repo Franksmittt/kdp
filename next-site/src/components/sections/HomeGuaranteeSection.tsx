@@ -1,5 +1,5 @@
 import { LeadAssessmentTrigger } from "@/components/b2b/LeadAssessmentTrigger";
-import { BUSINESS } from "@/config/site";
+import { whatsappHref } from "@/lib/lead";
 
 const POINTS = [
   {
@@ -41,7 +41,7 @@ export function HomeGuaranteeSection() {
             Book a no-obligation site visit
           </LeadAssessmentTrigger>
           <a
-            href={BUSINESS.whatsapp}
+            href={whatsappHref("Hi Rico, I need a painting quote in Krugersdorp. Suburb: ")}
             target="_blank"
             rel="noopener noreferrer"
             className="kgp-lp-btn kgp-lp-btn--outline"

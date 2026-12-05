@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BUSINESS } from "@/config/site";
+import { whatsappHref } from "@/lib/lead";
 import { FOOTER_QUICK_LINKS } from "@/lib/navigation";
 
 export function SiteFooter() {
@@ -13,7 +14,7 @@ export function SiteFooter() {
             <Link href="/" className="kgp-footer__logo">
               {BUSINESS.name}
             </Link>
-            <p>Exterior painting · West Rand estates &amp; complexes</p>
+            <p>Exterior painting in Krugersdorp, plus empty-unit and new-build interiors.</p>
           </div>
 
           <nav className="kgp-footer__nav" aria-label="Footer">
@@ -27,7 +28,7 @@ export function SiteFooter() {
           <div className="kgp-footer__contact">
             <a href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneDisplay}</a>
             <a
-              href={BUSINESS.whatsapp}
+              href={whatsappHref("Hi Rico, I need a painting quote in Krugersdorp. Suburb: ")}
               target="_blank"
               rel="noopener noreferrer"
             >

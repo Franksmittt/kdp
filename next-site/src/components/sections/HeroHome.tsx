@@ -1,6 +1,7 @@
 import { SiteImage } from "@/components/ui/SiteImage";
-import { LeadAssessmentTrigger } from "@/components/b2b/LeadAssessmentTrigger";
+import Link from "next/link";
 import { BUSINESS } from "@/config/site";
+import { whatsappHref } from "@/lib/lead";
 
 export function HeroHome() {
   return (
@@ -19,41 +20,31 @@ export function HeroHome() {
       <div className="container kgp-hero__content kgp-hero__content--a">
         <p className="kgp-hero__brand kgp-hero__brand--on-dark">{BUSINESS.name}</p>
         <h1 className="kgp-hero__title kgp-hero__title--on-dark">
-          Exterior painting for West Rand estates
+          Exterior painters in Krugersdorp for houses, roofs, complexes, and empty-property repaints.
         </h1>
         <p className="kgp-hero__lead kgp-hero__lead--on-dark">
-          Peeling facades and faded walls drag the whole scheme down. We repaint
-          roofs, facades, and boundary walls for body corporates and complexes —
-          prepped properly, phased around residents, owner-managed from site
-          visit to handover.
+          Owner-managed by Rico. We paint the outside of homes and complexes, and we paint inside
+          only when the property is empty.
         </p>
+        <ul className="kgp-hero__meta">
+          <li>Exteriors: houses, roofs, boundary walls, townhouses, complexes, and estates</li>
+          <li>Empty interiors: vacant units after move-out, and new builds before anyone moves in</li>
+          <li>We do not repaint occupied homes or move furniture</li>
+        </ul>
         <div className="kgp-hero__actions">
-          <LeadAssessmentTrigger variant="primary" className="kgp-lp-btn">
-            Request a site visit
-          </LeadAssessmentTrigger>
+          <Link href="/contact#quote" className="kgp-lp-btn">
+            Get a free quote
+          </Link>
           <a href={`tel:${BUSINESS.phone}`} className="kgp-lp-btn kgp-lp-btn--ghost">
-            <i className="fa-solid fa-phone" aria-hidden="true" />
             Call {BUSINESS.phoneDisplay}
           </a>
           <a
-            href={BUSINESS.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={whatsappHref("Hi Rico, I need a painting quote in Krugersdorp. Suburb: ")}
             className="kgp-lp-btn kgp-lp-btn--ghost"
           >
-            <i className="fa-brands fa-whatsapp" aria-hidden="true" />
-            WhatsApp
+            WhatsApp photos
           </a>
         </div>
-        <ul className="kgp-hero__meta">
-          <li>Same-day response</li>
-          <li>Exterior only — no interiors</li>
-          <li>Owner-managed by Rico</li>
-        </ul>
-        <p className="kgp-hero__proof">
-          Built for schemes like Featherbrooke, Avianto, Chancliff Ridge, Homes
-          Haven, and Noordheuwel.
-        </p>
       </div>
     </section>
   );

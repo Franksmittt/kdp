@@ -7,14 +7,16 @@ import { LeadAssessmentTrigger } from "@/components/b2b/LeadAssessmentTrigger";
 import { OperationalMatrix } from "@/components/b2b/OperationalMatrix";
 import { QaLogSection } from "@/components/b2b/QaLogSection";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { faqPageSchema, breadcrumbSchema, organizationSchema } from "@/lib/schema";
-import { AEO_SNIPPETS } from "@/content/b2b-content";
+import { breadcrumbSchema } from "@/lib/schema";
+import { faqsByIds } from "@/content/aeo";
+import { faqSchema } from "@/lib/public-schema";
+import { FaqBlock } from "@/components/marketing/ServicePage";
 import { SITE_URL } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Body Corporate Painting Contractors Krugersdorp | STSMA Compliant",
+  title: "Body Corporate Painters Krugersdorp | Complex Exteriors",
   description:
-    "Body corporate and sectional-title exterior painting on the West Rand. Phased chunking, PMR 22 alignment, measured material QA, and zero interior disruption.",
+    "Body corporate and complex exterior painting in Krugersdorp. Phased facades, roofs, and boundary walls. Vacant units painted only when they are empty.",
   keywords: [
     "body corporate painting Krugersdorp",
     "sectional title repainting",
@@ -26,19 +28,18 @@ export const metadata: Metadata = {
 
 export default function BodyCorporatePaintersPage() {
   const jsonLd = [
-    organizationSchema(),
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Body corporate painters", path: "/body-corporate-painters" },
     ]),
-    faqPageSchema(AEO_SNIPPETS),
+    faqSchema(faqsByIds([16, 17, 18])),
   ];
 
   return (
     <>
       <JsonLd data={jsonLd} />
       <PageHeader
-        title="Body corporate exterior painting"
+        title="Body corporate and complex exterior painting in Krugersdorp"
         breadcrumbs={[
           { label: "home", href: "/" },
           { label: "Body corporate painters", href: "/body-corporate-painters" },
@@ -54,9 +55,10 @@ export default function BodyCorporatePaintersPage() {
                   You are not buying paint — you are buying a defensible AGM decision
                 </h2>
                 <p>
-                  We supply phased exterior scopes, SANS 10400 moisture diagnostics, and measured
-                  coating QA so reserve fund spend is justified without resident friction or
-                  interior access.
+                  We supply phased exterior scopes, moisture checks, and measured coating notes
+                  so reserve-fund spend is justified without going into occupied units. If a unit
+                  in the scheme is empty, or newly built and still unoccupied, we can paint that
+                  interior as a separate scope.
                 </p>
               </div>
               <Link
@@ -75,6 +77,7 @@ export default function BodyCorporatePaintersPage() {
       <OperationalMatrix />
       <QaLogSection />
       <AssessmentCtaSection id="assessment" compact />
+      <FaqBlock ids={[16, 17, 18]} title="Body corporate questions" />
       <AeoKnowledgeSection />
     </>
   );

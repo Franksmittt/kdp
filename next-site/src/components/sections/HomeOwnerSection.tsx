@@ -22,14 +22,12 @@ export function HomeOwnerSection() {
             One owner. One phone number. Accountable on every site.
           </h2>
           <p>
-            You&apos;re not dealing with a call centre or a rotating project
-            manager. Rico walks the scheme with you, writes the scope, and stays
-            responsible through handover — the person with reputational skin in
-            the game on the West Rand.
+            You deal with Rico, not a call centre. He inspects the property,
+            writes the quote, and stays on the job through the snag walk-through.
           </p>
           <ul className="kgp-lp-owner__points">
             <li>Direct WhatsApp and phone — same-day reply</li>
-            <li>Itemised scopes trustees can table at meetings</li>
+            <li>Itemised quotes for houses, vacant units, and complexes</li>
             <li>Snags fixed before we pack up</li>
           </ul>
           <div className="kgp-lp-owner__actions">

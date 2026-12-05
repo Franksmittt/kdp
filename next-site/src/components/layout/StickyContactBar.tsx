@@ -1,4 +1,5 @@
 import { BUSINESS } from "@/config/site";
+import { whatsappHref } from "@/lib/lead";
 
 export function StickyContactBar() {
   return (
@@ -8,7 +9,7 @@ export function StickyContactBar() {
         Call
       </a>
       <a
-        href={BUSINESS.whatsapp}
+        href={whatsappHref("Hi Rico, I need a painting quote in Krugersdorp. Suburb: ")}
         target="_blank"
         rel="noopener noreferrer"
         className="kgp-sticky-bar__btn kgp-sticky-bar__btn--wa"

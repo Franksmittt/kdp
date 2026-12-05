@@ -4,7 +4,10 @@ import "./globals.css";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { StickyContactBar } from "@/components/layout/StickyContactBar";
 import { LeadAssessmentShell } from "@/components/b2b/LeadAssessmentShell";
+import { JsonLd } from "@/components/JsonLd";
 import { BUSINESS, SITE_URL } from "@/config/site";
+import { businessGraph } from "@/lib/public-schema";
+import { whatsappHref } from "@/lib/lead";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -36,9 +39,9 @@ if (bingSiteVerification) {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: BUSINESS.name,
-  title: `${BUSINESS.name} | Exterior & Body Corporate Painting`,
+  title: `${BUSINESS.name} | Painters in Krugersdorp`,
   description:
-    "Exterior-only painting for West Rand estates and body corporates. STSMA-aware phased programmes, measured material QA, and zero interior disruption.",
+    "Owner-managed painters in Krugersdorp for house, roof, boundary wall and complex exteriors, plus empty-unit and new-build interiors.",
   robots: { index: true, follow: true },
   referrer: "origin-when-cross-origin",
   icons: {
@@ -92,6 +95,7 @@ export default function RootLayout({
         <a className="kgp-skip-link" href="#main-content">
           Skip to main content
         </a>
+        <JsonLd data={businessGraph()} />
         <LeadAssessmentShell>
           <main id="main-content" tabIndex={-1}>
             {children}
@@ -99,7 +103,7 @@ export default function RootLayout({
           <SiteFooter />
           <StickyContactBar />
           <a
-            href={BUSINESS.whatsapp}
+            href={whatsappHref("Hi Rico, I need a painting quote in Krugersdorp. Suburb: ")}
             className="whatsapp-float"
             target="_blank"
             rel="noopener noreferrer"

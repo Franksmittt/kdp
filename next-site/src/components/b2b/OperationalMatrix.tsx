@@ -8,14 +8,14 @@ export function OperationalMatrix() {
         <div className="row section-row">
           <div className="col-lg-10 mx-auto text-center">
             <div className="section-title section-title-center">
-              <h3>Exterior-only specialists</h3>
+              <h3>Complex exteriors</h3>
               <h2 className="text-anime-style-3">
                 Built for body corporates, HOAs, and West Rand estates — not industrial warehouses
               </h2>
               <p>
-                We deliberately exclude interior work, high-rise corporate blocks, and massive
-                industrial sites. That focus is your advantage: zero interior disruption and
-                estate-scale programmes we can actually phase.
+                Common-property work stays outside occupied units. Interiors are available only
+                when a unit is empty or newly built. We do not take high-rise towers or industrial
+                plants.
               </p>
             </div>
           </div>

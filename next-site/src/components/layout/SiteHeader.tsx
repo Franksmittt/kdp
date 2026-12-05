@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { HEADER_ASSESSMENT_CTA, NAV_LINKS } from "@/lib/navigation";
 import { LeadAssessmentTrigger } from "@/components/b2b/LeadAssessmentTrigger";
 import { BUSINESS } from "@/config/site";
+import { whatsappHref } from "@/lib/lead";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -60,7 +61,7 @@ export function SiteHeader() {
         <div className="container kgp-nav__utility-inner">
           <p className="kgp-nav__utility-text">
             <span className="kgp-nav__pulse" aria-hidden="true" />
-            Exterior specialists · West Rand estates &amp; complexes
+            Painters in Krugersdorp · exteriors, roofs, and empty units
           </p>
           <div className="kgp-nav__utility-links">
             <a href={`tel:${BUSINESS.phone}`}>
@@ -68,7 +69,7 @@ export function SiteHeader() {
               {BUSINESS.phoneDisplay}
             </a>
             <a
-              href={BUSINESS.whatsapp}
+              href={whatsappHref("Hi Rico, I need a painting quote in Krugersdorp. Suburb: ")}
               target="_blank"
               rel="noopener noreferrer"
             >

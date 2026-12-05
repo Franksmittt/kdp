@@ -12,6 +12,25 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/service-single", destination: "/services", statusCode: 301 },
+      { source: "/project-single", destination: "/projects", statusCode: 301 },
+      { source: "/blog-single", destination: "/exterior-painting", statusCode: 301 },
+      { source: "/testimonials", destination: "/about", statusCode: 301 },
+      { source: "/compliance", destination: "/body-corporate-painters#qa-standards", statusCode: 301 },
+      {
+        source: "/service-areas/krugersdorp/pinehaven",
+        destination: "/service-areas/krugersdorp",
+        statusCode: 301,
+      },
+      {
+        source: "/service-areas/krugersdorp/avianto-estate",
+        destination: "/service-areas/muldersdrift/avianto-estate",
+        statusCode: 301,
+      },
+    ];
+  },
   compress: true,
   poweredByHeader: false,
   transpilePackages: [

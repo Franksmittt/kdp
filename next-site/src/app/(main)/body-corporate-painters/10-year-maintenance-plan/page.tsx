@@ -4,13 +4,16 @@ import { JsonLd } from "@/components/JsonLd";
 import { AssessmentCtaSection } from "@/components/b2b/AssessmentCtaSection";
 import { LeadAssessmentTrigger } from "@/components/b2b/LeadAssessmentTrigger";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { breadcrumbSchema, organizationSchema } from "@/lib/schema";
+import { breadcrumbSchema } from "@/lib/schema";
+import { FaqBlock } from "@/components/marketing/ServicePage";
+import { faqsByIds } from "@/content/aeo";
+import { faqSchema } from "@/lib/public-schema";
 import { SITE_URL } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "10-Year Maintenance Plan Painters | PMR 22 MRRP Alignment",
+  title: "10-Year Maintenance Plan Painting Krugersdorp | PMR 22",
   description:
-    "Align exterior painting with STSMA PMR 22 and your 10-Year MRRP. Phased chunking for body corporates on the West Rand — fund from reserve accruals, avoid special levies.",
+    "10-year maintenance plan painting for Krugersdorp body corporates. PMR 22 and MRRP phased exterior work, funded from the reserve fund.",
   keywords: [
     "10 year maintenance plan painting contractors",
     "PMR 22 painting",
@@ -24,7 +27,6 @@ export const metadata: Metadata = {
 
 export default function TenYearMaintenancePlanPage() {
   const jsonLd = [
-    organizationSchema(),
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Body corporate painters", path: "/body-corporate-painters" },
@@ -33,13 +35,14 @@ export default function TenYearMaintenancePlanPage() {
         path: "/body-corporate-painters/10-year-maintenance-plan",
       },
     ]),
+    faqSchema(faqsByIds([16, 17, 18])),
   ];
 
   return (
     <>
       <JsonLd data={jsonLd} />
       <PageHeader
-        title="Body corporate exterior painting & STSMA 10-Year MRRP alignment"
+        title="10-year maintenance plan (MRRP) exterior painting for Krugersdorp body corporates"
         breadcrumbs={[
           { label: "home", href: "/" },
           { label: "Body corporate", href: "/body-corporate-painters" },
@@ -74,7 +77,7 @@ export default function TenYearMaintenancePlanPage() {
                 <p>
                   Single-phase repaints drain reserves and trigger special levies. Phased chunking
                   paints block-by-block over 36–48 months, matching monthly accruals. Agile
-                  exterior-only teams isolate the footprint to one precinct — no interior keys, no
+                  crews isolate the footprint to one precinct — no keys for occupied units, no
                   estate-wide scaffolding chaos.
                 </p>
               </article>
@@ -100,6 +103,7 @@ export default function TenYearMaintenancePlanPage() {
         </div>
       </section>
 
+      <FaqBlock ids={[16, 17, 18]} title="Maintenance plan questions" />
       <AssessmentCtaSection id="assessment" compact />
     </>
   );

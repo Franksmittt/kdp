@@ -1,6 +1,4 @@
-"use client";
-
-import { useLeadAssessmentOptional } from "@/components/b2b/LeadAssessmentContext";
+import Link from "next/link";
 
 type Props = {
   children: React.ReactNode;
@@ -15,37 +13,20 @@ export function LeadAssessmentTrigger({
   variant = "primary",
   onActivate,
 }: Props) {
-  const ctx = useLeadAssessmentOptional();
-
   const base =
     variant === "unstyled"
       ? ""
       : variant === "header"
-      ? "kgp-header__cta-secondary"
-      : variant === "secondary"
-        ? "kgp-hero__btn-secondary"
-        : variant === "turquoise"
-          ? "rounded-lg bg-turquoise px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-turquoise-dark"
-          : "btn-default btn-highlighted";
-
-  if (!ctx) {
-    return (
-      <a href="/contact" className={`${base} ${className}`.trim()}>
-        {children}
-      </a>
-    );
-  }
+        ? "kgp-header__cta-secondary"
+        : variant === "secondary"
+          ? "kgp-hero__btn-secondary"
+          : variant === "turquoise"
+            ? "rounded-lg bg-turquoise px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-turquoise-dark"
+            : "btn-default btn-highlighted";
 
   return (
-    <button
-      type="button"
-      className={`${base} ${className}`.trim()}
-      onClick={() => {
-        onActivate?.();
-        ctx.open();
-      }}
-    >
+    <Link href="/contact#quote" className={`${base} ${className}`.trim()} onClick={onActivate}>
       {children}
-    </button>
+    </Link>
   );
 }
